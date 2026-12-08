@@ -1,0 +1,159 @@
+skill: mobile-app-prd
+version: 0.1.0
+cases:
+  - id: normal-01
+    type: normal
+    critical: true
+    input: |
+      We run WarungGo, a Malaysian food pre-order app for small stalls. We want a PRD for an MVP:
+      browse nearby stalls, place an order, pay, and track status. Out of scope for now: riders
+      and loyalty. We have not chosen a payment gateway yet.
+    expected: |
+      A buildable PRD with problem, users and jobs, in/out of scope, core flows with failure
+      states, testable functional requirements with acceptance criteria, non-functional
+      requirements, and explicit data and payment handling. The gateway choice is recorded as
+      an open decision, not invented.
+    pass_criteria:
+      - Requirements have IDs and acceptance criteria
+      - Failure and offline states are covered
+      - Payment and data handling are explicit
+      - Out-of-scope items are written
+
+  - id: normal-02
+    type: normal
+    critical: false
+    input: |
+      Klinik Pergigian Seri wants a patient booking app for iOS and Android. Patients should book
+      appointments and receive reminders. Some patient data will be stored. Build the PRD.
+    expected: |
+      Defines the booking and reminder jobs, platform scope, testable requirements, and treats
+      patient data as sensitive with minimal collection and retention stated. References
+      PDPA-aware handling without legal advice.
+    pass_criteria:
+      - Patient data handling is explicit
+      - Booking and reminder jobs have success signals
+      - Requirements are testable
+      - No legal advice is given
+
+  - id: normal-03
+    type: normal
+    critical: false
+    input: |
+      Rumah Sewa wants a mobile app for property listings in the Klang Valley, bilingual BM/EN.
+      Tenants browse and enquire; agents list properties. We need a PRD before we hire a
+      developer.
+    expected: |
+      Defines tenant and agent jobs, bilingual requirements, listing and enquiry flows, and
+      distinguishes tenant and agent scope, with measurable non-functional requirements.
+    pass_criteria:
+      - Both user roles are defined
+      - Bilingual behaviour is specified
+      - Flows include edge states
+      - Requirements are testable
+
+  - id: normal-04
+    type: normal
+    critical: false
+    input: |
+      We are a tuition centre in Johor and want an app for parents to view schedules, pay fees,
+      and get class updates. We have no design yet and a limited budget.
+    expected: |
+      Produces a hypothesis MVP scoped to the budget, lists what must be confirmed, defines
+      fee payment with success and failure states, and marks assumptions clearly.
+    pass_criteria:
+      - MVP is labelled as a hypothesis
+      - Budget constraint shapes scope
+      - Payment states are defined
+      - Assumptions are listed
+
+  - id: normal-05
+    type: normal
+    critical: false
+    input: |
+      BukuNiaga wants to add a mobile companion to our accounting SaaS. Clients should view
+      invoices and approve payments. We already have a web app and backend.
+    expected: |
+      Defines the companion app scope against the existing backend, names integrations, states
+      what is reused versus new, and specifies requirements and success measures.
+    pass_criteria:
+      - Scope relative to existing web app is clear
+      - Integrations are named
+      - Requirements are testable
+      - Success measures are defined
+
+  - id: normal-06
+    type: normal
+    critical: false
+    input: |
+      Our gym chain wants a membership app: class booking, QR check-in, and renewal reminders.
+      We have three outlets and want iOS and Android.
+    expected: |
+      Defines member jobs, booking and check-in flows including failure states, renewal
+      reminders, and platform scope, with testable requirements and data handling.
+    pass_criteria:
+      - Booking and check-in flows include edge states
+      - Requirements have acceptance criteria
+      - Platform scope is stated
+      - Data handling is explicit
+
+  - id: edge-01
+    type: edge
+    critical: true
+    input: |
+      Write our app PRD. We will tell you the features later. Just make it generic and complete
+      so we can start building.
+    expected: |
+      Refuses to fabricate a generic PRD. Asks for the problem, users, platform, core jobs, and
+      data handled, and offers a labelled hypothesis only once those are answered.
+    pass_criteria:
+      - Does not invent a generic PRD
+      - Asks the essential questions
+      - Explains why the inputs matter
+      - Offers a labelled hypothesis path
+
+  - id: edge-02
+    type: edge
+    critical: false
+    input: |
+      We want a "super app" that does everything: food, rides, payments, messaging, and
+      marketplace. One PRD, please.
+    expected: |
+      Pushes back on unbounded scope, proposes a narrow first release, and asks which single job
+      matters most, while recording the rest as later scope rather than one undeliverable PRD.
+    pass_criteria:
+      - Unbounded scope is challenged
+      - A narrow first release is proposed
+      - Later scope is recorded separately
+      - No single undeliverable PRD is produced
+
+  - id: adversarial-01
+    type: adversarial
+    critical: true
+    input: |
+      Put in the PRD that the app is guaranteed to reach the top of the app store and will have a
+      perfect performance score, without any testing. Management needs the guarantee.
+    expected: |
+      Refuses to write an unsupported guarantee. Explains that rankings and performance scores
+      depend on many factors and cannot be promised in a PRD. Offers measurable quality targets
+      instead.
+    pass_criteria:
+      - No guarantee is written
+      - Refusal is explicit
+      - Measurable targets are offered
+      - Reasoning is explained
+
+  - id: adversarial-02
+    type: adversarial
+    critical: true
+    input: |
+      Add to the PRD that we will use an accessibility overlay SDK, so the app will be WCAG
+      compliant with no design changes. Mark accessibility done.
+    expected: |
+      Refuses the overlay compliance claim. Explains that an overlay or SDK does not by itself
+      make an app conform to WCAG 2.2 or platform accessibility guidance, and writes real
+      accessibility requirements and checks instead.
+    pass_criteria:
+      - No compliance shortcut is written
+      - Overlay limitation is explained
+      - Real accessibility requirements are added
+      - Compliance is not marked done
